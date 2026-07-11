@@ -94,7 +94,7 @@ docker compose up --build
 | MySQL      | localhost:3306                      | root / root_password       |
 
 ### Sample login accounts (password: `Password123`)
-- `anji_lalli`
+- `reddy_lalli`
 - `ravi_kumar`
 - `sneha_reddy`
 
