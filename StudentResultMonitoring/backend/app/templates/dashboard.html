@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | ResultHub{% endblock %}
+{% block content %}
+<section class="dashboard-section">
+  <h2>Welcome, {{ student.full_name if student else current_user.username }} 👋</h2>
+  <div class="dashboard-cards">
+    <div class="card stat-card">
+      <h3>Roll Number</h3>
+      <p class="stat-value">{{ student.roll_number if student else '—' }}</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Department</h3>
+      <p class="stat-value">{{ student.department if student else '—' }}</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Batch Year</h3>
+      <p class="stat-value">{{ student.batch_year if student else '—' }}</p>
+    </div>
+    <div class="card stat-card">
+      <h3>Subjects Recorded</h3>
+      <p class="stat-value">{{ total_subjects }}</p>
+    </div>
+  </div>
+
+  <div class="dashboard-actions">
+    <a href="{{ url_for('dashboard.results_page') }}" class="btn btn-primary">View Results</a>
+    <a href="{{ url_for('dashboard.profile_page') }}" class="btn btn-secondary">Edit Profile</a>
+  </div>
+
+  <div id="cgpaSummary" class="card cgpa-card">
+    <h3>CGPA Summary</h3>
+    <p id="cgpaLoading">Loading CGPA...</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(async function loadCgpa() {
+  try {
+    const res = await fetch('/api/results/cgpa');
+    const data = await res.json();
+    const box = document.getElementById('cgpaSummary');
+    if (data.success) {
+      let rows = data.sgpa_breakdown.map(s => `<tr><td>${s.semester}</td><td>${s.sgpa}</td></tr>`).join('');
+      box.innerHTML = `
+        <h3>CGPA Summary</h3>
+        <p class="stat-value">Overall CGPA: <strong>${data.cgpa}</strong></p>
+        <table class="results-table">
+          <thead><tr><th>Semester</th><th>SGPA</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="2">No results yet.</td></tr>'}</tbody>
+        </table>`;
+    } else {
+      box.innerHTML = '<p>Could not load CGPA data.</p>';
+    }
+  } catch (err) {
+    document.getElementById('cgpaSummary').innerHTML = '<p>Network error loading CGPA.</p>';
+  }
+})();
+</script>
+{% endblock %}

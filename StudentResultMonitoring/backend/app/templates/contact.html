@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Contact | ResultHub{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h2>Contact Us</h2>
+    <div id="formErrors" class="form-errors"></div>
+    <div id="formSuccess" class="form-success"></div>
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const errorsBox = document.getElementById('formErrors');
+  const successBox = document.getElementById('formSuccess');
+  errorsBox.innerHTML = '';
+  successBox.innerHTML = '';
+
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    message: document.getElementById('message').value.trim(),
+  };
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      successBox.innerHTML = `<p>${data.message}</p>`;
+      document.getElementById('contactForm').reset();
+    } else {
+      errorsBox.innerHTML = (data.errors || ['Submission failed.']).map(e => `<p>${e}</p>`).join('');
+    }
+  } catch (err) {
+    errorsBox.innerHTML = '<p>Network error. Please try again.</p>';
+  }
+});
+</script>
+{% endblock %}

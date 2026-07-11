@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.env
+logs/
+*.log
+.DS_Store
+node_modules/
+mysql_data/
+grafana_data/
+prometheus_data/

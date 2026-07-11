@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Home | ResultHub{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to ResultHub</h1>
+    <p>A cloud-native platform for students to securely view semester results,
+       track SGPA &amp; CGPA, and manage their academic profile &mdash; built with
+       modern DevOps practices for real-time monitoring and auto-scaling.</p>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('dashboard.dashboard_page') }}" class="btn btn-primary">Go to Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('auth.register_page') }}" class="btn btn-primary">Get Started</a>
+      <a href="{{ url_for('auth.login_page') }}" class="btn btn-secondary">Login</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <h3>📊 Semester Results</h3>
+    <p>View subject-wise grades for every semester in a clean, tabular layout.</p>
+  </div>
+  <div class="card">
+    <h3>📈 SGPA &amp; CGPA</h3>
+    <p>Automatically computed performance metrics updated in real time.</p>
+  </div>
+  <div class="card">
+    <h3>🔒 Secure by Design</h3>
+    <p>Bcrypt password hashing, session protection, and full form validation.</p>
+  </div>
+  <div class="card">
+    <h3>☁️ Cloud Native</h3>
+    <p>Containerized with Docker, orchestrated with Kubernetes, and auto-scaled with HPA.</p>
+  </div>
+</section>
+{% endblock %}

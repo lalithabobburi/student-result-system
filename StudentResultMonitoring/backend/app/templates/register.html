@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Register | ResultHub{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card auth-card-wide">
+    <h2>Student Registration</h2>
+    <div id="formErrors" class="form-errors"></div>
+    <form id="registerForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="full_name">Full Name</label>
+          <input type="text" id="full_name" name="full_name" required>
+        </div>
+        <div class="form-group">
+          <label for="roll_number">Roll Number</label>
+          <input type="text" id="roll_number" name="roll_number" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="department">Department</label>
+          <input type="text" id="department" name="department" placeholder="e.g. CSE" required>
+        </div>
+        <div class="form-group">
+          <label for="batch_year">Batch Year</label>
+          <input type="number" id="batch_year" name="batch_year" placeholder="2026" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        <small>At least 8 characters, including a letter and a number.</small>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login_page') }}">Login here</a></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const errorsBox = document.getElementById('formErrors');
+  errorsBox.innerHTML = '';
+
+  const payload = {
+    full_name: document.getElementById('full_name').value.trim(),
+    roll_number: document.getElementById('roll_number').value.trim(),
+    username: document.getElementById('username').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    department: document.getElementById('department').value.trim(),
+    batch_year: document.getElementById('batch_year').value,
+    password: document.getElementById('password').value,
+  };
+
+  try {
+    const res = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      window.location.href = '/login';
+    } else {
+      errorsBox.innerHTML = (data.errors || ['Registration failed.']).map(e => `<p>${e}</p>`).join('');
+    }
+  } catch (err) {
+    errorsBox.innerHTML = '<p>Network error. Please try again.</p>';
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Results | ResultHub{% endblock %}
+{% block content %}
+<section class="results-section">
+  <h2>Semester-wise Results</h2>
+
+  <div class="card search-card">
+    <form id="searchForm" class="search-form">
+      <div class="form-group">
+        <label for="semesterSelect">Semester</label>
+        <select id="semesterSelect" name="semester">
+          <option value="">All Semesters</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="subjectKeyword">Subject Keyword</label>
+        <input type="text" id="subjectKeyword" placeholder="e.g. Data Structures">
+      </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <table class="results-table" id="resultsTable">
+      <thead>
+        <tr><th>Semester</th><th>Subject Code</th><th>Subject Name</th><th>Grade</th><th>Grade Point</th></tr>
+      </thead>
+      <tbody id="resultsBody">
+        <tr><td colspan="5">Loading results...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function loadSemesters() {
+  const res = await fetch('/api/results/semesters');
+  const data = await res.json();
+  const select = document.getElementById('semesterSelect');
+  if (data.success) {
+    data.semesters.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.number;
+      opt.textContent = s.name;
+      select.appendChild(opt);
+    });
+  }
+}
+
+async function loadResults(semester = '', subject = '') {
+  const params = new URLSearchParams();
+  if (semester) params.append('semester', semester);
+  if (subject) params.append('subject', subject);
+
+  const res = await fetch(`/api/results/search?${params.toString()}`);
+  const data = await res.json();
+  const body = document.getElementById('resultsBody');
+  body.innerHTML = '';
+
+  if (data.success && data.results.length) {
+    data.results.forEach(r => {
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${r.semester}</td><td>${r.subject_code}</td><td>${r.subject_name}</td><td>${r.grade}</td><td>${r.grade_point}</td>`;
+      body.appendChild(row);
+    });
+  } else {
+    body.innerHTML = '<tr><td colspan="5">No results found.</td></tr>';
+  }
+}
+
+document.getElementById('searchForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const semester = document.getElementById('semesterSelect').value;
+  const subject = document.getElementById('subjectKeyword').value.trim();
+  loadResults(semester, subject);
+});
+
+loadSemesters();
+loadResults();
+</script>
+{% endblock %}

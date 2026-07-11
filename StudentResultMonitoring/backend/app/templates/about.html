@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}About | ResultHub{% endblock %}
+{% block content %}
+<section class="about-section">
+  <h2>About This Project</h2>
+  <div class="card">
+    <p>
+      ResultHub is a Cloud-Native Student Result Management System built as a final-year
+      engineering project. It demonstrates a full modern software delivery pipeline: a
+      responsive web frontend, a modular Flask REST backend, a relational MySQL database,
+      containerization with Docker, orchestration with Kubernetes, and real-time observability
+      with Prometheus and Grafana.
+    </p>
+    <h3>Key Highlights</h3>
+    <ul class="about-list">
+      <li>Secure authentication with hashed passwords and session protection</li>
+      <li>Semester-wise result viewing with automatic SGPA/CGPA computation</li>
+      <li>Prometheus metrics exposed at <code>/metrics</code> for live monitoring</li>
+      <li>Grafana dashboards visualizing logins, errors, and response times</li>
+      <li>Kubernetes Horizontal Pod Autoscaler for automatic scaling under load</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

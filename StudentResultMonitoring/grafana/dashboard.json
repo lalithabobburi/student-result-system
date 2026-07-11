@@ -1,0 +1,92 @@
+{
+  "title": "Student Result Management System - Monitoring",
+  "uid": "srms-monitoring",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Login Requests (Success)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "login_success_total", "legendFormat": "Successful Logins" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Failed Logins",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        { "expr": "login_failure_total", "legendFormat": "Failed Logins" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Active Users (Sessions)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "active_sessions", "legendFormat": "Active Sessions" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Error Rate",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(error_count_total[5m]))", "legendFormat": "Errors/sec" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Requests Per Minute",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 6 },
+      "targets": [
+        { "expr": "sum(rate(http_requests_total[1m])) * 60", "legendFormat": "Requests/min" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "API Response Time (p95)",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 6 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(api_response_time_seconds_bucket[5m])) by (le, endpoint))",
+          "legendFormat": "{{endpoint}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Login Success vs Failure (Rate)",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 15 },
+      "targets": [
+        { "expr": "rate(login_success_total[5m])", "legendFormat": "Success/sec" },
+        { "expr": "rate(login_failure_total[5m])", "legendFormat": "Failure/sec" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "HTTP Requests by Status Code",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 15 },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[5m])) by (http_status)",
+          "legendFormat": "{{http_status}}"
+        }
+      ]
+    }
+  ],
+  "templating": { "list": [] },
+  "annotations": { "list": [] }
+}

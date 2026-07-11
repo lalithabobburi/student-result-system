@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Student Result Management System{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="{{ url_for('dashboard.home') }}" class="nav-logo">🎓 ResultHub</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('dashboard.home') }}">Home</a></li>
+      {% if current_user.is_authenticated %}
+        <li><a href="{{ url_for('dashboard.dashboard_page') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('dashboard.results_page') }}">Results</a></li>
+        <li><a href="{{ url_for('dashboard.profile_page') }}">Profile</a></li>
+        <li><a href="{{ url_for('dashboard.about_page') }}">About</a></li>
+        <li><a href="{{ url_for('dashboard.contact_page') }}">Contact</a></li>
+        <li><a href="{{ url_for('auth.logout') }}" class="btn-nav-logout">Logout</a></li>
+      {% else %}
+        <li><a href="{{ url_for('dashboard.about_page') }}">About</a></li>
+        <li><a href="{{ url_for('dashboard.contact_page') }}">Contact</a></li>
+        <li><a href="{{ url_for('auth.login_page') }}">Login</a></li>
+        <li><a href="{{ url_for('auth.register_page') }}" class="btn-nav-register">Register</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<main class="main-content">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for message in messages %}
+          <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="footer-container">
+    <p>&copy; 2026 Student Result Management System &mdash; Final Year Project</p>
+    <p class="footer-sub">Built with Flask, MySQL, Docker, Kubernetes, Prometheus &amp; Grafana</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: srms-backend-config
+  labels:
+    app: student-result-backend
+data:
+  FLASK_ENV: "production"
+  DEBUG: "False"
+  DB_HOST: "srms-mysql-service"
+  DB_PORT: "3306"
+  DB_NAME: "student_result_db"
+  DB_USER: "root"
+  SESSION_COOKIE_SECURE: "False"
+  PERMANENT_SESSION_LIFETIME_MINUTES: "60"
+  LOG_LEVEL: "INFO"
